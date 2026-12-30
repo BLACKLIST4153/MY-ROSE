@@ -622,12 +622,16 @@
       play(); timer = setInterval(play, 1900);
     });
 
-    const PASS_CODE = '592025';
+    const NEW_YEAR_2027_START = new Date('2027-01-01T00:00:00').getTime();
+    function getPassCode() {
+      return Date.now() >= NEW_YEAR_2027_START ? '592025' : '112233556677';
+    }
+    const PASS_CODE = getPassCode();
     const passInput = document.getElementById('passInput');
     const passError = document.getElementById('passError');
     function unlockGift() {
       const val = (passInput.value || '').trim();
-      if (val !== PASS_CODE) {
+      if (val !== getPassCode()) {
         passError.textContent = 'الباسورد غلط، جرّب تاني.';
         passInput.focus();
         return;
